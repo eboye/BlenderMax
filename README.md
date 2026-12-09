@@ -50,8 +50,10 @@ texture discovery, and researcher-facing format documentation.
 - XForm, Material, Normal, Smooth, and Symmetry modifiers baked into the
   mesh; TurboSmooth and MeshSmooth as a Subdivision Surface modifier and
   Shell as a Solidify modifier, so the base mesh stays editable.
-- Coincident double-sided faces are kept; only faces with invalid or
-  repeated vertex indices are dropped, together with their per-face data.
+- Coincident double-sided faces are kept; only faces with invalid vertex
+  indices or no area are dropped, together with their per-face data.
+  Editable Poly faces with holes, saved as one boundary that passes a bridge
+  edge twice, are triangulated with the triangulation MAX saved for them.
 - Editable Poly face records that run past their chunk, as in a damaged
   file, end the face list there: the faces before them are imported and the
   loss is listed in the import report.
