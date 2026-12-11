@@ -150,8 +150,9 @@ Support is necessarily class- and version-specific.
   in the import report.
 - Modifier stacks are evaluated bottom-up for Edit Mesh, Edit Poly, UVW Map,
   Unwrap UVW, XForm, Material, Normal, Smooth, Symmetry, TurboSmooth,
-  MeshSmooth, and Shell, and for a Lathe, Extrude, Bevel, or Sweep directly
-  on a shape.
+  MeshSmooth, and Shell, and for a Lathe, Extrude, Bevel, or Sweep on a
+  shape, directly or above Edit Spline modifiers (built from the shape the
+  topmost Edit Spline saved).
   Evaluation of geometry stops at the first other modifier; all modifiers
   that were not applied are listed in the import report. Once a TurboSmooth,
   MeshSmooth or Shell becomes a Blender modifier, only further modifiers of
@@ -184,8 +185,8 @@ Support is necessarily class- and version-specific.
   shape material IDs; patch and NURBS output become a mesh tessellated at the
   patch default of 5 steps, Bevel's curved sides are straight levels, and
   Edit Mesh above a generated mesh is not applied. Other modifiers on shapes
-  (Edit Spline, Cap Holes, or a mesh modifier directly on a shape) are not
-  reproduced.
+  (Edit Spline with nothing generating a mesh above it, Cap Holes, or a mesh
+  modifier directly on a shape) are not reproduced.
 - Sweep is built only with the built-in Cylinder section and no section
   offset, angle or mirror; custom sections and the other built-ins keep the
   shape as a curve and are reported. Sweep generates no mapping coordinates,
