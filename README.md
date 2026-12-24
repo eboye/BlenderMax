@@ -58,6 +58,8 @@ texture discovery, and researcher-facing format documentation.
 - XForm, Material, Normal, Smooth, and Symmetry modifiers baked into the
   mesh; TurboSmooth and MeshSmooth as a Subdivision Surface modifier and
   Shell as a Solidify modifier, so the base mesh stays editable.
+- Use NURMS Subdivision of an Editable Poly, with its viewport and render
+  iterations, as a Subdivision Surface modifier.
 - Coincident double-sided faces are kept; only faces with invalid vertex
   indices or no area are dropped, together with their per-face data.
   Editable Poly faces with holes, saved as one boundary that passes a bridge
@@ -156,14 +158,17 @@ Support is necessarily class- and version-specific.
   Evaluation of geometry stops at the first other modifier; all modifiers
   that were not applied are listed in the import report. Once a TurboSmooth,
   MeshSmooth or Shell becomes a Blender modifier, only further modifiers of
-  those three kinds above it are reproduced.
+  those three kinds above it are reproduced. TurboSmooth and MeshSmooth on an
+  Editable Mesh first join its triangles across the edges hidden in 3ds Max,
+  as 3ds Max does; above an Edit Mesh modifier the triangles stay.
 - Sub-object selections are not decoded: Material, Normal, and Smooth
   modifiers change every face, and are skipped above an Edit Mesh. XForm with
   a moved gizmo center, TurboSmooth separation by material or smoothing
   group, MeshSmooth's Classic and Quad Output methods (subdivided as
   Catmull-Clark), smoothness below 1 and render iterations, Shell segments
   and edge options, and Mirror modifiers are not reproduced.
-  TurboSmooth and MeshSmooth are capped at 3 viewport and 5 render levels.
+  TurboSmooth, MeshSmooth and NURMS are capped at 3 viewport and 5 render
+  levels. NURMS separation by material or smoothing group is not reproduced.
 - Edit Mesh vertex/face creation and map edits in the 3ds Max 3 layout,
   MeshDelta deletes, clones and map edits (created faces get zero UVs), Edit
   Mesh on primitive bases or (beyond MeshDelta vertex moves) Editable Poly
